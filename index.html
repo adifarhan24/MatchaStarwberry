@@ -100,19 +100,20 @@
     .royal-footer-tag {
       position: fixed;
       left: 50%;
-      bottom: calc(var(--frame-margin) - 9px);
+      bottom: calc(var(--frame-margin) - 8px);
       transform: translateX(-50%);
       z-index: 36;
       pointer-events: none;
       font-family: 'Cinzel', serif;
-      font-size: clamp(0.62rem, 1vw, 0.76rem);
+      font-size: clamp(0.6rem, 0.95vw, 0.74rem);
       font-weight: 600;
       letter-spacing: clamp(3px, 0.6vw, 6px);
-      color: rgba(246, 227, 180, 0.72);
+      color: rgba(246, 227, 180, 0.78);
       text-transform: uppercase;
       white-space: nowrap;
-      background: #0b140c;
-      padding: 0 18px;
+      background: #09110a;
+      padding: 2px 18px;
+      border-radius: 999px;
       transition: opacity 0.6s ease;
     }
 
@@ -141,7 +142,7 @@
       align-items: center;
       justify-content: center;
       perspective: 1600px;
-      padding: clamp(24px, 4vw, 48px);
+      padding: clamp(28px, 4.5vw, 56px) clamp(24px, 4vw, 48px) clamp(48px, 7vh, 76px);
     }
 
     /* Subtle Camera Breath Pulse on Dramatic Countdown Beats */
@@ -220,14 +221,14 @@
       letter-spacing: clamp(3px, 0.55vw, 6px);
       text-transform: uppercase;
       color: rgba(252, 249, 245, 0.86);
-      margin-bottom: 28px;
+      margin-bottom: clamp(16px, 2.5vh, 24px);
     }
 
     /* Brushed Champagne-Gold Biometric Medallion */
     .medallion-trigger {
       position: relative;
-      width: clamp(196px, 26vw, 238px);
-      height: clamp(196px, 26vw, 238px);
+      width: clamp(172px, 23vw, 224px);
+      height: clamp(172px, 23vw, 224px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -412,7 +413,7 @@
     }
 
     .seal-instruction {
-      margin-top: 20px;
+      margin-top: clamp(14px, 2vh, 20px);
       font-family: 'Cinzel', serif;
       font-size: clamp(0.76rem, 1.3vw, 0.94rem);
       font-weight: 700;
@@ -423,6 +424,7 @@
 
     .seal-status {
       margin-top: 6px;
+      margin-bottom: 12px;
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
       font-size: clamp(0.95rem, 1.4vw, 1.15rem);
@@ -1190,7 +1192,7 @@
       });
 
       /* =====================================================================
-       * 1. ENERGETIC AWARD-SHOW & CINEMA ORCHESTRAL AUDIO ENGINE ("SEMANGAT")
+       * 1. CINEMA GALA & SPINE-CHILLING CLOCK COUNTDOWN AUDIO ENGINE
        * ===================================================================== */
       class CinemaGalaAudio {
         constructor() {
@@ -1204,8 +1206,8 @@
           this.fadeFrame = null;
         }
 
-        // Concert hall impulse response with bright, crisp studio sheen
-        createConcertHallImpulse(duration = 2.1, decay = 2.6) {
+        // Concert hall impulse response with resonant tail
+        createConcertHallImpulse(duration = 2.2, decay = 2.5) {
           const sampleRate = this.ctx.sampleRate;
           const length = Math.floor(sampleRate * duration);
           const impulse = this.ctx.createBuffer(2, length, sampleRate);
@@ -1254,14 +1256,14 @@
                 this.dryGain.gain.value = 0.78;
 
                 this.reverbNode = this.ctx.createConvolver();
-                this.reverbNode.buffer = this.createConcertHallImpulse(2.1, 2.6);
+                this.reverbNode.buffer = this.createConcertHallImpulse(2.2, 2.5);
 
                 const reverbTone = this.ctx.createBiquadFilter();
                 reverbTone.type = 'lowpass';
                 reverbTone.frequency.value = 2800;
 
                 this.reverbGain = this.ctx.createGain();
-                this.reverbGain.gain.value = 0.36;
+                this.reverbGain.gain.value = 0.38;
 
                 this.dryGain.connect(compressor);
                 this.reverbNode.connect(reverbTone);
@@ -1335,7 +1337,7 @@
           return this.muted;
         }
 
-        // Bright, energetic orchestral brass & string ensemble voice (clean, non-piercing)
+        // Bright orchestral brass & string ensemble voice
         playBrightBrassVoice(freq, startTime, duration, peakGain = 0.09, cutoffStart = 750, cutoffPeak = 2600) {
           if (!this.ctx) return;
           const detunes = [-6, 0, 6];
@@ -1379,7 +1381,7 @@
           osc1.type = 'sawtooth';
           osc2.type = 'triangle';
           osc1.frequency.setValueAtTime(freq, startTime);
-          osc2.frequency.setValueAtTime(freq * 2, startTime); // subtle octave harmonic sparkle
+          osc2.frequency.setValueAtTime(freq * 2, startTime);
 
           filter.type = 'lowpass';
           filter.Q.value = 1.4;
@@ -1401,11 +1403,10 @@
           osc2.stop(startTime + duration + 0.03);
         }
 
-        // Punchy cinema kick + crisp snare transient (adds real drive & momentum)
+        // Punchy cinema kick + crisp snare transient
         playEnergeticDrumHit(startTime, intensity = 0.85, includeSnare = true, isSubDrop = false) {
           if (!this.ctx) return;
 
-          // 1. Punchy Kick / Sub-Bass Impact
           const kick = this.ctx.createOscillator();
           const kickGain = this.ctx.createGain();
           kick.type = 'sine';
@@ -1421,7 +1422,6 @@
           kick.start(startTime);
           kick.stop(startTime + (isSubDrop ? 1.45 : 0.42));
 
-          // 2. Crisp Orchestral Snare / Tom Crack
           if (includeSnare && this.noiseBuffer) {
             const noise = this.ctx.createBufferSource();
             noise.buffer = this.noiseBuffer;
@@ -1478,7 +1478,6 @@
           if (!this.ctx) return;
           try {
             const now = this.ctx.currentTime;
-            // Rising D Major pentatonic steps (D4 -> E4 -> F#4 -> A4 -> B4 -> D5)
             const scaleSteps = [293.66, 329.63, 369.99, 440.00, 493.88, 587.33];
             const idx = Math.min(scaleSteps.length - 1, Math.floor(progress * scaleSteps.length));
             this.playSpiccatoString(scaleSteps[idx], now, 0.18, 0.085);
@@ -1508,7 +1507,6 @@
             const now = this.ctx.currentTime;
             const scale = customAudioLoaded ? 0.25 : 1.0;
             this.playEnergeticDrumHit(now, 0.9 * scale, true, false);
-            // Bright uplifting D Major triad stab + upward chime
             [293.66, 369.99, 440.00, 587.33].forEach((freq, i) => {
               this.playBrightBrassVoice(freq, now + i * 0.035, 0.85, 0.085 * scale, 900, 2600);
             });
@@ -1524,15 +1522,11 @@
             const now = this.ctx.currentTime;
             const scale = customAudioLoaded ? 0.22 : 1.0;
 
-            // Driving 136 BPM 8th-note spiccato string ostinato (D Major -> B minor -> G Major -> A Major)
-            const stepDur = 0.22; // ~136 BPM 8th notes
+            const stepDur = 0.22;
             const totalSteps = Math.floor(duration / stepDur);
             const ostinatoPattern = [
-              // Bar 1-2: D Major (D3, A3, D4, A3)
               146.83, 220.00, 293.66, 220.00, 146.83, 220.00, 369.99, 220.00,
-              // Bar 3: B minor / G Major lift (B2, F#3, D4, F#3, G2, D3, B3, D3)
               123.47, 185.00, 293.66, 185.00, 98.00, 146.83, 246.94, 146.83,
-              // Bar 4: A Major dominant build (A2, E3, C#4, E3, A2, E3, E4, C#4)
               110.00, 164.81, 277.18, 164.81, 110.00, 164.81, 329.63, 277.18
             ];
 
@@ -1543,11 +1537,10 @@
               this.playSpiccatoString(note, t, 0.16, (isAccent ? 0.095 : 0.062) * scale);
             }
 
-            // Uplifting Brass Chords matching the 3 Editorial Cards (0s, 2.15s, 4.3s)
             const chordProgressions = [
-              { offset: 0.05, dur: 2.0, notes: [146.83, 220.00, 293.66, 369.99] }, // D Major
-              { offset: 2.15, dur: 2.0, notes: [98.00, 196.00, 246.94, 369.99] },  // G Maj7
-              { offset: 4.30, dur: 2.1, notes: [110.00, 220.00, 277.18, 329.63, 440.00] } // A Major Anthem Build
+              { offset: 0.05, dur: 2.0, notes: [146.83, 220.00, 293.66, 369.99] },
+              { offset: 2.15, dur: 2.0, notes: [98.00, 196.00, 246.94, 369.99] },
+              { offset: 4.30, dur: 2.1, notes: [110.00, 220.00, 277.18, 329.63, 440.00] }
             ];
 
             chordProgressions.forEach((blk, idx) => {
@@ -1557,46 +1550,187 @@
               });
             });
 
-            // Cymbal swell leading directly into the 10-second countdown
             this.playCymbalSwell(now + duration - 1.1, 1.05, 0.13 * scale);
           } catch (_) {}
         }
 
-        // Phase 3: High-Energy Award-Show / Trailer Countdown (10 -> 1)
+        // Heavy Cathedral Clock-Tower Tick-Tock + Eerie Metallic Pendulum Resonance
+        playClockTick(startTime, isTick = true, intensity = 1.0) {
+          if (!this.ctx) return;
+
+          // 1. Sharp metallic escapement snap
+          const clickOsc = this.ctx.createOscillator();
+          const clickGain = this.ctx.createGain();
+          const clickFilter = this.ctx.createBiquadFilter();
+
+          clickOsc.type = 'sawtooth';
+          const startFreq = isTick ? 2350 : 1650;
+          const endFreq = isTick ? 440 : 310;
+          clickOsc.frequency.setValueAtTime(startFreq, startTime);
+          clickOsc.frequency.exponentialRampToValueAtTime(endFreq, startTime + 0.055);
+
+          clickFilter.type = 'bandpass';
+          clickFilter.frequency.setValueAtTime(isTick ? 2400 : 1700, startTime);
+          clickFilter.Q.value = 3.5;
+
+          clickGain.gain.setValueAtTime(0.0001, startTime);
+          clickGain.gain.linearRampToValueAtTime(0.62 * intensity, startTime + 0.002);
+          clickGain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.085);
+
+          clickOsc.connect(clickFilter);
+          clickFilter.connect(clickGain);
+          this.connectToHall(clickGain);
+
+          clickOsc.start(startTime);
+          clickOsc.stop(startTime + 0.095);
+
+          // 2. Deep heavy wooden clock-tower pendulum thud
+          const bodyOsc = this.ctx.createOscillator();
+          const bodyGain = this.ctx.createGain();
+          bodyOsc.type = 'sine';
+          bodyOsc.frequency.setValueAtTime(isTick ? 215 : 158, startTime);
+          bodyOsc.frequency.exponentialRampToValueAtTime(isTick ? 70 : 52, startTime + 0.18);
+
+          bodyGain.gain.setValueAtTime(0.0001, startTime);
+          bodyGain.gain.linearRampToValueAtTime(0.46 * intensity, startTime + 0.005);
+          bodyGain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.24);
+
+          bodyOsc.connect(bodyGain);
+          this.connectToHall(bodyGain);
+
+          bodyOsc.start(startTime);
+          bodyOsc.stop(startTime + 0.26);
+
+          // 3. Eerie haunting bell harmonic overtone (semitone clash)
+          const bellOsc = this.ctx.createOscillator();
+          const bellGain = this.ctx.createGain();
+          bellOsc.type = 'sine';
+          bellOsc.frequency.setValueAtTime(isTick ? 932.33 : 880.00, startTime);
+
+          bellGain.gain.setValueAtTime(0.0001, startTime);
+          bellGain.gain.linearRampToValueAtTime(0.085 * intensity, startTime + 0.008);
+          bellGain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.52);
+
+          bellOsc.connect(bellGain);
+          this.connectToHall(bellGain);
+
+          bellOsc.start(startTime);
+          bellOsc.stop(startTime + 0.55);
+        }
+
+        // Visceral Chest-Thumping Double Heartbeat (LUB-DUB)
+        playHeartbeatPulse(startTime, intensity = 1.0) {
+          if (!this.ctx) return;
+
+          const beats = [
+            { offset: 0.00, startF: 88, endF: 34, dur: 0.24, gain: 0.72 },
+            { offset: 0.22, startF: 105, endF: 40, dur: 0.20, gain: 0.56 }
+          ];
+
+          beats.forEach((b) => {
+            const t = startTime + b.offset;
+            const osc = this.ctx.createOscillator();
+            const filter = this.ctx.createBiquadFilter();
+            const gain = this.ctx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(b.startF, t);
+            osc.frequency.exponentialRampToValueAtTime(b.endF, t + b.dur);
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(140, t);
+
+            gain.gain.setValueAtTime(0.0001, t);
+            gain.gain.linearRampToValueAtTime(b.gain * intensity, t + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + b.dur + 0.08);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(this.master);
+            this.connectToHall(gain);
+
+            osc.start(t);
+            osc.stop(t + b.dur + 0.1);
+          });
+        }
+
+        // Eerie Minor-Second & Tritone Horror-Cinema String Screech / Riser
+        playEerieClockDrone(startTime, urgency) {
+          if (!this.ctx) return;
+          const freqs = [
+            73.42,
+            77.78 + urgency * 4.5,
+            103.83 + urgency * 6.5,
+            587.33 + urgency * 65.0
+          ];
+          freqs.forEach((freq, idx) => {
+            const osc = this.ctx.createOscillator();
+            const filter = this.ctx.createBiquadFilter();
+            const gain = this.ctx.createGain();
+
+            osc.type = idx === 3 ? 'sine' : (idx === 0 ? 'sawtooth' : 'triangle');
+            osc.frequency.setValueAtTime(freq, startTime);
+            osc.frequency.linearRampToValueAtTime(freq * (1 + urgency * 0.045), startTime + 0.96);
+
+            filter.type = idx === 3 ? 'bandpass' : 'lowpass';
+            filter.frequency.setValueAtTime(idx === 3 ? freq : 210 + urgency * 620, startTime);
+            filter.Q.value = idx === 3 ? 6.0 : 2.8;
+
+            const basePeak = idx === 3 ? 0.045 : (idx === 0 ? 0.095 : 0.07);
+            const peak = basePeak * (0.55 + urgency * 0.95);
+            gain.gain.setValueAtTime(0.0001, startTime);
+            gain.gain.linearRampToValueAtTime(peak, startTime + 0.16);
+            gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.98);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            this.connectToHall(gain);
+
+            osc.start(startTime);
+            osc.stop(startTime + 1.0);
+          });
+        }
+
+        // Phase 3: Spine-Chilling Suspense Clock & Heartbeat Countdown (10 -> 1)
         playCinemaCountdownBeat(num) {
           if (this.muted) return;
           this.init();
           if (!this.ctx) return;
           try {
             const now = this.ctx.currentTime;
-            const intensity = (11 - num) / 10;
-            const scale = customAudioLoaded ? 0.25 : 1.0;
+            const scale = customAudioLoaded ? 0.55 : 1.0;
+            const isTick = num % 2 === 0;
+            const urgency = (11 - num) / 10;
 
-            // 1. Punchy Kick + Snare on every second
-            this.playEnergeticDrumHit(now, (0.75 + intensity * 0.35) * scale, true, false);
+            // 1. Heavy echoing cathedral clock tick-tock on every second
+            this.playClockTick(now, isTick, (1.0 + urgency * 0.45) * scale);
 
-            // 2. Energetic off-beat percussion & string stabs (accelerates during 5 -> 1)
-            const bassRoot = num <= 3 ? 110.00 : (num <= 6 ? 98.00 : 73.42);
-            this.playBrightBrassVoice(bassRoot, now, 0.48, (0.095 + intensity * 0.06) * scale, 700, 1800 + intensity * 700);
-            this.playSpiccatoString(bassRoot * 2, now, 0.22, 0.085 * scale);
-
+            // 2. Visceral double heartbeat (LUB-DUB) on every second, accelerating in final 5 seconds
+            this.playHeartbeatPulse(now + 0.06, (0.75 + urgency * 0.65) * scale);
             if (num <= 5) {
-              // Double-time 8th-note driving string/snare pulse in final 5 seconds
-              this.playEnergeticDrumHit(now + 0.25, (0.55 + intensity * 0.25) * scale, true, false);
-              this.playSpiccatoString(bassRoot * 3, now + 0.25, 0.18, 0.08 * scale);
-              this.playSpiccatoString(bassRoot * 2, now + 0.50, 0.18, 0.085 * scale);
-              this.playSpiccatoString(bassRoot * 3, now + 0.75, 0.18, 0.09 * scale);
-            } else {
-              // Crisp off-beat string pulse on 10 -> 6
-              this.playSpiccatoString(bassRoot * 3, now + 0.50, 0.20, 0.075 * scale);
+              this.playHeartbeatPulse(now + 0.54, (0.85 + urgency * 0.65) * scale);
             }
 
-            // 3. Bright rising orchestral brass & cymbal riser across the final 4 seconds
-            if (num === 4) {
-              this.playCymbalSwell(now + 1.8, 2.1, 0.18 * scale);
-              [146.83, 220.00, 277.18, 329.63, 440.00].forEach((freq) => {
-                this.playBrightBrassVoice(freq, now, 3.9, 0.072 * scale, 750, 2900);
-              });
+            // 3. Eerie dissonant horror string & high-tension screech rising underneath
+            this.playEerieClockDrone(now, urgency * scale);
+
+            // 4. Half-second subdividing clock ticks during final 5 seconds
+            if (num <= 5) {
+              this.playClockTick(now + 0.5, !isTick, (0.9 + urgency * 0.4) * scale);
+            }
+
+            // 5. Frantic quarter-second clock escapement ticks in final 3 seconds
+            if (num <= 3) {
+              this.playClockTick(now + 0.25, isTick, 0.95 * scale);
+              this.playClockTick(now + 0.75, !isTick, 1.08 * scale);
+            }
+
+            // 6. Breathless reverse-cymbal & deep sub-bass drop right before zero
+            if (num === 2) {
+              this.playCymbalSwell(now, 1.92, 0.34 * scale);
+            }
+            if (num === 1) {
+              this.playEnergeticDrumHit(now + 0.72, 1.1 * scale, false, true);
             }
           } catch (_) {}
         }
@@ -1616,11 +1750,9 @@
             const now = this.ctx.currentTime;
             const scale = customAudioLoaded ? 0.3 : 1.0;
 
-            // 1. Massive Sub-Bass Drop + Snare Impact + Bright Cymbal Crash
             this.playEnergeticDrumHit(now, 1.15 * scale, true, true);
             this.playCymbalSwell(now, 0.25, 0.22 * scale);
 
-            // 2. Full Triumphant D Major 9th Orchestral Foundation Chord
             const chordNotes = [
               { freq: 73.42,  gain: 0.13 * scale },
               { freq: 146.83, gain: 0.11 * scale },
@@ -1633,14 +1765,13 @@
               this.playBrightBrassVoice(n.freq, now, 4.4, n.gain, 1100, 2800);
             });
 
-            // 3. Heroic Rising Brass Fanfare Melody (D4 -> F#4 -> A4 -> D5 -> E5 -> F#5!)
             const melody = [
-              { freq: 293.66, start: 0.00, dur: 0.24 }, // D4
-              { freq: 369.99, start: 0.22, dur: 0.24 }, // F#4
-              { freq: 440.00, start: 0.44, dur: 0.28 }, // A4
-              { freq: 587.33, start: 0.72, dur: 0.55 }, // D5 (heroic peak)
-              { freq: 659.25, start: 1.28, dur: 0.32 }, // E5
-              { freq: 739.99, start: 1.60, dur: 2.80 }  // F#5 (triumphant sustain)
+              { freq: 293.66, start: 0.00, dur: 0.24 },
+              { freq: 369.99, start: 0.22, dur: 0.24 },
+              { freq: 440.00, start: 0.44, dur: 0.28 },
+              { freq: 587.33, start: 0.72, dur: 0.55 },
+              { freq: 659.25, start: 1.28, dur: 0.32 },
+              { freq: 739.99, start: 1.60, dur: 2.80 }
             ];
 
             melody.forEach((m, idx) => {
