@@ -1,0 +1,2293 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Majlis Makan Malam &amp; Apresiasi | KWSP Teluk Intan — Sentuhan Matcha &amp; Pesona Strawberry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --matcha-velvet: #0e1a10;
+      --matcha-deep: #1b2f1d;
+      --matcha-sage: #6c8e58;
+      --matcha-mist: #a8c694;
+      --strawberry-velvet: #3b101d;
+      --strawberry-rose: #c85272;
+      --strawberry-blush: #f8d4de;
+      --ivory-pearl: #fcf9f5;
+      --champagne-gold: #dfbc74;
+      --champagne-light: #f6e3b4;
+      --champagne-deep: #b88c3e;
+      --kwsp-blue: #004b93;
+      --frame-margin: clamp(18px, 3vw, 38px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #09110a;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--ivory-pearl);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Fullscreen 3D Architectural Gallery & Silk Particle Canvas */
+    #gala-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: block;
+    }
+
+    /* Royal Stage Spotlight & Silk Vignette */
+    .gala-atmosphere {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 75% 50% at 50% 0%, rgba(223, 188, 116, 0.14) 0%, transparent 72%),
+        radial-gradient(ellipse 65% 45% at 50% 100%, rgba(200, 82, 114, 0.12) 0%, transparent 72%),
+        radial-gradient(circle at center, transparent 38%, rgba(5, 10, 6, 0.86) 100%);
+    }
+
+    /* Fine Woven Silk / Linen Texture Overlay */
+    .silk-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.6) 0px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.6) 0px, transparent 1px, transparent 3px);
+    }
+
+    /* Royal Double-Hairline Champagne Gold Architectural Border */
+    .royal-frame {
+      position: fixed;
+      inset: var(--frame-margin);
+      z-index: 35;
+      pointer-events: none;
+      border: 1px solid rgba(223, 188, 116, 0.28);
+      transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .royal-frame::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(223, 188, 116, 0.14);
+    }
+
+    body.reveal-open .royal-frame {
+      opacity: 0;
+      transform: scale(1.04);
+    }
+
+    .royal-footer-tag {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--frame-margin) - 9px);
+      transform: translateX(-50%);
+      z-index: 36;
+      pointer-events: none;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.62rem, 1vw, 0.76rem);
+      font-weight: 600;
+      letter-spacing: clamp(3px, 0.6vw, 6px);
+      color: rgba(246, 227, 180, 0.72);
+      text-transform: uppercase;
+      white-space: nowrap;
+      background: #0b140c;
+      padding: 0 18px;
+      transition: opacity 0.6s ease;
+    }
+
+    body.reveal-open .royal-footer-tag {
+      opacity: 0;
+    }
+
+    /* Luminous Champagne-White Transition Flash */
+    #flash-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      pointer-events: none;
+      background: radial-gradient(circle at center, #ffffff 0%, #fcf4e6 36%, #f5d8e0 72%, transparent 100%);
+      opacity: 0;
+    }
+
+    /* Main Stage Container */
+    #stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      perspective: 1600px;
+      padding: clamp(24px, 4vw, 48px);
+    }
+
+    /* Subtle Camera Breath Pulse on Dramatic Countdown Beats */
+    .beat-pulse-soft {
+      animation: beatPulseSoft 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .beat-pulse-deep {
+      animation: beatPulseDeep 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes beatPulseSoft {
+      0% { transform: scale(1); }
+      28% { transform: scale(1.012); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes beatPulseDeep {
+      0% { transform: scale(1); }
+      24% { transform: scale(1.024); }
+      100% { transform: scale(1); }
+    }
+
+    /* ================= PHASE 1: ROYAL CORPORATE VIP BIOMETRIC SEAL ================= */
+    #fingerprint-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 920px;
+      transition: opacity 0.8s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #fingerprint-stage.hidden {
+      opacity: 0;
+      transform: scale(1.18);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .gala-crest-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 26px;
+      border-radius: 999px;
+      background: rgba(252, 249, 245, 0.04);
+      border: 1px solid rgba(223, 188, 116, 0.42);
+      backdrop-filter: blur(10px);
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.68rem, 1.15vw, 0.84rem);
+      font-weight: 700;
+      letter-spacing: clamp(2.5px, 0.45vw, 4.5px);
+      color: var(--champagne-light);
+      margin-bottom: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .gala-title-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.5rem, 5.4vw, 4.7rem);
+      font-weight: 400;
+      background: linear-gradient(135deg, #ffffff 0%, #f9dce4 42%, #d2e4c4 75%, #dfbc74 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 22px rgba(0, 0, 0, 0.55));
+      line-height: 1.14;
+      margin-bottom: 6px;
+    }
+
+    .gala-title-formal {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.84rem, 1.55vw, 1.18rem);
+      font-weight: 600;
+      letter-spacing: clamp(3px, 0.55vw, 6px);
+      text-transform: uppercase;
+      color: rgba(252, 249, 245, 0.86);
+      margin-bottom: 28px;
+    }
+
+    /* Brushed Champagne-Gold Biometric Medallion */
+    .medallion-trigger {
+      position: relative;
+      width: clamp(196px, 26vw, 238px);
+      height: clamp(196px, 26vw, 238px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .medallion-halo {
+      position: absolute;
+      inset: -18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(223, 188, 116, 0.24) 0%, rgba(200, 82, 114, 0.14) 48%, transparent 72%);
+      filter: blur(12px);
+      animation: haloBreath 3.6s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    .medallion-trigger.active .medallion-halo {
+      background: radial-gradient(circle, rgba(246, 227, 180, 0.55) 0%, rgba(168, 198, 148, 0.35) 50%, transparent 75%);
+      transform: scale(1.16);
+    }
+
+    @keyframes haloBreath {
+      0% { transform: scale(0.95); opacity: 0.72; }
+      100% { transform: scale(1.06); opacity: 1; }
+    }
+
+    .medallion-rings-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .ring-outer-cw {
+      transform-origin: 119px 119px;
+      animation: spinSlowCW 28s linear infinite;
+    }
+
+    .ring-inner-ccw {
+      transform-origin: 119px 119px;
+      animation: spinSlowCCW 18s linear infinite;
+    }
+
+    .medallion-trigger.active .ring-outer-cw {
+      animation-duration: 7s;
+    }
+
+    .medallion-trigger.active .ring-inner-ccw {
+      animation-duration: 5s;
+    }
+
+    @keyframes spinSlowCW { to { transform: rotate(360deg); } }
+    @keyframes spinSlowCCW { to { transform: rotate(-360deg); } }
+
+    .medallion-progress-svg {
+      position: absolute;
+      inset: 14px;
+      width: calc(100% - 28px);
+      height: calc(100% - 28px);
+      transform: rotate(-90deg);
+    }
+
+    .medallion-progress-svg circle {
+      fill: none;
+      stroke-width: 3.5;
+      stroke-linecap: round;
+    }
+
+    .prog-track {
+      stroke: rgba(223, 188, 116, 0.16);
+    }
+
+    .prog-fill {
+      stroke: url(#royalGoldGrad);
+      stroke-dasharray: 616;
+      stroke-dashoffset: 616;
+      transition: stroke-dashoffset 0.06s linear;
+      filter: drop-shadow(0 0 8px rgba(246, 227, 180, 0.85));
+    }
+
+    .medallion-ripple {
+      position: absolute;
+      inset: 42px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(246, 227, 180, 0.75);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .medallion-trigger.active .medallion-ripple {
+      animation: royalRipple 1.25s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    .medallion-trigger.active .medallion-ripple.second {
+      border-color: rgba(200, 82, 114, 0.65);
+      animation-delay: 0.6s;
+    }
+
+    @keyframes royalRipple {
+      0% { transform: scale(0.95); opacity: 0.85; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+
+    .medallion-core {
+      position: relative;
+      width: 62%;
+      height: 62%;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 35% 30%, rgba(246, 227, 180, 0.18) 0%, rgba(27, 47, 29, 0.85) 58%, rgba(10, 18, 11, 0.96) 100%);
+      border: 1.5px solid rgba(223, 188, 116, 0.65);
+      box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.65),
+        inset 0 0 24px rgba(223, 188, 116, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .medallion-trigger.active .medallion-core {
+      transform: scale(1.05);
+      border-color: var(--champagne-light);
+      box-shadow:
+        0 0 55px rgba(223, 188, 116, 0.55),
+        inset 0 0 32px rgba(246, 227, 180, 0.38);
+    }
+
+    .fp-svg {
+      width: 62%;
+      height: 62%;
+    }
+
+    .fp-ridge-base {
+      fill: none;
+      stroke: rgba(223, 188, 116, 0.28);
+      stroke-width: 1.9;
+      stroke-linecap: round;
+    }
+
+    .fp-ridge-lit {
+      fill: none;
+      stroke: url(#royalRidgeGrad);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-dasharray: 120;
+      stroke-dashoffset: 120;
+      filter: drop-shadow(0 0 5px rgba(246, 227, 180, 0.85));
+      transition: stroke-dashoffset 0.08s linear;
+    }
+
+    .gold-scan-light {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      height: 2.5px;
+      background: linear-gradient(90deg, transparent, rgba(223, 188, 116, 0.7), #ffffff, rgba(223, 188, 116, 0.7), transparent);
+      box-shadow: 0 0 14px rgba(246, 227, 180, 0.9);
+      top: 20%;
+      opacity: 0.45;
+      animation: goldSweepIdle 2.8s ease-in-out infinite alternate;
+    }
+
+    .medallion-trigger.active .gold-scan-light {
+      opacity: 1;
+      animation: goldSweepActive 0.55s ease-in-out infinite alternate;
+    }
+
+    @keyframes goldSweepIdle {
+      from { top: 22%; }
+      to { top: 78%; }
+    }
+
+    @keyframes goldSweepActive {
+      from { top: 12%; }
+      to { top: 88%; }
+    }
+
+    .seal-instruction {
+      margin-top: 20px;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.76rem, 1.3vw, 0.94rem);
+      font-weight: 700;
+      letter-spacing: clamp(2.5px, 0.45vw, 4.5px);
+      color: var(--champagne-light);
+      text-transform: uppercase;
+    }
+
+    .seal-status {
+      margin-top: 6px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+      letter-spacing: 1px;
+      color: rgba(248, 212, 222, 0.85);
+      min-height: 1.3em;
+    }
+
+    /* ================= PHASE 2: DIGNIFIED 3D ARCHITECTURAL GALLERY GLIDE ================= */
+    #gallery-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      padding: 28px;
+    }
+
+    #gallery-stage.active {
+      opacity: 1;
+    }
+
+    .editorial-card {
+      position: relative;
+      max-width: min(90vw, 940px);
+      text-align: center;
+      padding: clamp(28px, 4.2vw, 48px) clamp(28px, 5.5vw, 68px);
+      border-radius: 4px;
+      background: linear-gradient(180deg, rgba(14, 26, 16, 0.82) 0%, rgba(28, 12, 18, 0.78) 100%);
+      border: 1px solid rgba(223, 188, 116, 0.45);
+      backdrop-filter: blur(12px);
+      box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.75),
+        inset 0 0 0 6px rgba(14, 26, 16, 0.4),
+        inset 0 0 0 7px rgba(223, 188, 116, 0.22);
+      opacity: 0;
+      transform: scale(0.9) translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .editorial-card.card-in {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .editorial-card.card-out {
+      opacity: 0;
+      transform: scale(1.08) translateY(-16px);
+    }
+
+    .editorial-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.72rem, 1.2vw, 0.9rem);
+      font-weight: 700;
+      letter-spacing: clamp(3px, 0.55vw, 6px);
+      color: var(--champagne-gold);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .editorial-headline {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: clamp(1.4rem, 3.2vw, 2.7rem);
+      line-height: 1.24;
+      letter-spacing: clamp(2px, 0.4vw, 5px);
+      background: linear-gradient(135deg, #ffffff 0%, #f8d4de 48%, #dfbc74 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 16px;
+    }
+
+    .editorial-rule {
+      width: 180px;
+      height: 1px;
+      margin: 0 auto 16px;
+      background: linear-gradient(90deg, transparent, var(--champagne-gold), transparent);
+      position: relative;
+    }
+
+    .editorial-rule::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 7px;
+      height: 7px;
+      background: var(--champagne-gold);
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+
+    .editorial-subline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.35rem, 2.5vw, 2.05rem);
+      font-weight: 500;
+      color: var(--ivory-pearl);
+      line-height: 1.35;
+    }
+
+    /* ================= PHASE 3: CEREMONIAL SUSPENSE COUNTDOWN (10 -> 1) ================= */
+    #countdown-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    #countdown-stage.active {
+      opacity: 1;
+    }
+
+    .cd-header {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.78rem, 1.4vw, 1.05rem);
+      font-weight: 700;
+      letter-spacing: clamp(3px, 0.65vw, 7px);
+      color: var(--champagne-light);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
+      text-align: center;
+      padding: 0 16px;
+    }
+
+    .chronometer-wrap {
+      position: relative;
+      width: clamp(230px, 34vw, 370px);
+      height: clamp(230px, 34vw, 370px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chrono-ring-outer {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px solid rgba(223, 188, 116, 0.42);
+      box-shadow: 0 0 50px rgba(200, 82, 114, 0.22), inset 0 0 40px rgba(108, 142, 88, 0.18);
+    }
+
+    .chrono-ring-inner {
+      position: absolute;
+      inset: 18px;
+      border-radius: 50%;
+      border: 1px dashed rgba(248, 212, 222, 0.48);
+      animation: spinSlowCW 22s linear infinite;
+    }
+
+    .chrono-svg {
+      position: absolute;
+      inset: 6px;
+      width: calc(100% - 12px);
+      height: calc(100% - 12px);
+      transform: rotate(-90deg);
+    }
+
+    .chrono-svg circle {
+      fill: none;
+      stroke-width: 3.5;
+      stroke-linecap: round;
+    }
+
+    .chrono-track {
+      stroke: rgba(255, 255, 255, 0.08);
+    }
+
+    .chrono-arc {
+      stroke: url(#royalGoldGrad);
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.92s linear;
+    }
+
+    #count-num {
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: clamp(5.8rem, 14vw, 11rem);
+      line-height: 1;
+      background: linear-gradient(180deg, #ffffff 12%, #f8d4de 55%, #dfbc74 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 8px 28px rgba(0, 0, 0, 0.8));
+    }
+
+    #count-num.dramatic-hit {
+      animation: dramaticNumReveal 0.92s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes dramaticNumReveal {
+      0% {
+        opacity: 0;
+        transform: scale(1.65);
+        filter: blur(10px) drop-shadow(0 0 36px rgba(246, 227, 180, 0.95));
+      }
+      22% {
+        opacity: 1;
+        transform: scale(0.96);
+        filter: blur(0px) drop-shadow(0 8px 28px rgba(200, 82, 114, 0.65));
+      }
+      78% {
+        opacity: 1;
+        transform: scale(1.02);
+      }
+      100% {
+        opacity: 0.14;
+        transform: scale(0.9);
+      }
+    }
+
+    .cd-footer {
+      margin-top: 22px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.2rem, 2.2vw, 1.75rem);
+      letter-spacing: 1.5px;
+      color: var(--strawberry-blush);
+      text-align: center;
+      padding: 0 16px;
+    }
+
+    /* ================= PHASE 4: GRAND FORMAL 3D POSTER POP-UP REVEAL ================= */
+    #reveal-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      background: #000000;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    #reveal-stage.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .poster-3d-wrap {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      max-width: 100vw;
+      max-height: 100vh;
+      transform-style: preserve-3d;
+      transform: scale(0.25);
+      opacity: 0;
+      transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease;
+    }
+
+    #reveal-stage.active .poster-3d-wrap {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .poster-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 0;
+      padding: 0;
+      background: #000000;
+      box-shadow: none;
+      overflow: hidden;
+    }
+
+    .poster-frame::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      background: linear-gradient(115deg, transparent 28%, rgba(255, 255, 255, 0.55) 50%, transparent 72%);
+      transform: translateX(-130%);
+      pointer-events: none;
+    }
+
+    #reveal-stage.active .poster-frame::before {
+      animation: galaLightSweep 1.6s 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes galaLightSweep {
+      to { transform: translateX(130%); }
+    }
+
+    .poster-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 0;
+      overflow: hidden;
+      background: #fff9f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #custom-poster-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000000;
+      display: none;
+    }
+
+    /* Built-In High-Resolution Replica of KWSP Teluk Intan Poster */
+    #builtin-poster {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: clamp(14px, 3.2%, 38px) clamp(16px, 4.8%, 56px);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(126, 161, 86, 0.38) 0%, transparent 45%),
+        radial-gradient(circle at 88% 22%, rgba(244, 143, 177, 0.45) 0%, transparent 50%),
+        radial-gradient(circle at 85% 85%, rgba(244, 143, 177, 0.42) 0%, transparent 48%),
+        radial-gradient(circle at 18% 85%, rgba(126, 161, 86, 0.35) 0%, transparent 45%),
+        linear-gradient(135deg, #f3f7ec 0%, #fff8fa 48%, #fde6ee 100%);
+      color: #2f471c;
+      text-align: center;
+    }
+
+    .poster-silk-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .poster-content {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .poster-logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(12px, 2.5vw, 28px);
+      margin-top: 2px;
+    }
+
+    .kwsp-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .kwsp-circle {
+      width: clamp(40px, 5.2vw, 66px);
+      height: clamp(40px, 5.2vw, 66px);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #e53935, #b71c1c);
+      border: 3px solid #004b93;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f5d076;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(0, 75, 147, 0.25);
+    }
+
+    .kwsp-circle::after {
+      content: 'KWSP';
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: clamp(0.58rem, 0.95vw, 0.85rem);
+    }
+
+    .kwsp-text {
+      text-align: left;
+      color: #004b93;
+      font-weight: 800;
+      line-height: 1.05;
+      font-size: clamp(0.9rem, 1.75vw, 1.45rem);
+    }
+
+    .logo-divider {
+      width: 2px;
+      height: clamp(36px, 4.8vw, 60px);
+      background: rgba(60, 70, 55, 0.45);
+    }
+
+    .anniv-75 {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 0.95;
+    }
+
+    .anniv-75 .num75 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.8rem, 3.6vw, 3.2rem);
+      background: linear-gradient(135deg, #004b93 0%, #004b93 48%, #d99b26 52%, #e8b339 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -2px;
+    }
+
+    .anniv-75 .years {
+      font-size: clamp(0.58rem, 0.9vw, 0.82rem);
+      font-weight: 700;
+      color: #004b93;
+      letter-spacing: 1.5px;
+      margin-top: 2px;
+    }
+
+    .poster-title-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.1rem, 5.5vw, 4.9rem);
+      color: #31491d;
+      line-height: 0.96;
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.9);
+    }
+
+    .gold-rule {
+      width: 78%;
+      max-width: 640px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .gold-rule::before,
+    .gold-rule::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #c8963e, #e5b85c, #c8963e, transparent);
+    }
+
+    .gold-diamond {
+      width: 9px;
+      height: 9px;
+      background: #d49b35;
+      transform: rotate(45deg);
+      box-shadow: 0 0 8px rgba(212, 155, 53, 0.6);
+    }
+
+    .poster-branch {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: clamp(1.05rem, 2.7vw, 2.45rem);
+      letter-spacing: clamp(3px, 0.7vw, 9px);
+      color: #31491d;
+      text-transform: uppercase;
+    }
+
+    .theme-plaque {
+      padding: clamp(8px, 1.6vw, 18px) clamp(22px, 4.5vw, 68px);
+      border-radius: 999px;
+      background: rgba(255, 253, 250, 0.88);
+      border: 2.5px solid #d49b35;
+      box-shadow:
+        0 0 0 4px rgba(255, 253, 250, 0.7),
+        0 0 0 6px rgba(212, 155, 53, 0.55),
+        0 10px 28px rgba(78, 115, 48, 0.15);
+      margin-bottom: 4px;
+    }
+
+    .theme-plaque-text {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.5rem, 3.6vw, 3.25rem);
+      color: #365020;
+      line-height: 1.05;
+    }
+
+    .reveal-caption {
+      display: none;
+    }
+
+    /* Discreet Bottom-Right AV Presenter Control Dock (Hover corner to reveal, hidden during reveal) */
+    #presenter-dock {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 60;
+      display: flex;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(10, 18, 11, 0.85);
+      border: 1px solid rgba(223, 188, 116, 0.35);
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    #presenter-dock:hover,
+    #presenter-dock:focus-within {
+      opacity: 1;
+    }
+
+    body.reveal-open #presenter-dock {
+      display: none;
+    }
+
+    .dock-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(223, 188, 116, 0.32);
+      color: var(--ivory-pearl);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .dock-btn:hover {
+      background: rgba(223, 188, 116, 0.28);
+      transform: translateY(-1px);
+    }
+
+    #poster-file-input,
+    #audio-file-input {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fullscreen 3D Architectural Gallery & Silk Particle Canvas -->
+  <canvas id="gala-canvas"></canvas>
+  <div class="gala-atmosphere"></div>
+  <div class="silk-grain"></div>
+  <div id="flash-overlay"></div>
+
+  <!-- Ceremonial Buildup & Climax Audio Track -->
+  <audio id="ceremony-audio" preload="auto" playsinline>
+    <source src="./WhatsApp Video 2026-12-03 at 10.43.54 AM.mp4" type="video/mp4" />
+    <source src="./video_1.mp4" type="video/mp4" />
+    <source src="./audio.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Royal Double-Hairline Champagne Gold Framing -->
+  <div class="royal-frame" aria-hidden="true"></div>
+  <div class="royal-footer-tag" aria-hidden="true">MAJLIS MAKAN MALAM &amp; APRESIASI</div>
+
+  <!-- SVG Gradients -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="royalGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f6e3b4" />
+        <stop offset="50%" stop-color="#dfbc74" />
+        <stop offset="100%" stop-color="#c85272" />
+      </linearGradient>
+      <linearGradient id="royalRidgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f6e3b4" />
+        <stop offset="50%" stop-color="#ffffff" />
+        <stop offset="100%" stop-color="#dfbc74" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <main id="stage">
+
+    <!-- ================= PHASE 1: ROYAL CORPORATE VIP BIOMETRIC SEAL ================= -->
+    <section id="fingerprint-stage">
+      <div class="gala-crest-pill">KWSP TELUK INTAN</div>
+      <h1 class="gala-title-script">Sentuhan Matcha &amp; Pesona Strawberry</h1>
+      <p class="gala-title-formal">Majlis Makan Malam &amp; Apresiasi</p>
+
+      <button type="button" class="medallion-trigger" id="medallion-trigger" aria-label="Sentuh dan Tahan Mohor Biometrik VIP">
+        <span class="medallion-halo"></span>
+        <span class="medallion-ripple"></span>
+        <span class="medallion-ripple second"></span>
+
+        <!-- Concentric Champagne Gold Hairline Rings -->
+        <svg class="medallion-rings-svg" viewBox="0 0 238 238" aria-hidden="true">
+          <g id="medallion-ticks"></g>
+          <circle class="ring-outer-cw" cx="119" cy="119" r="113" fill="none" stroke="rgba(223, 188, 116, 0.42)" stroke-width="1.2" stroke-dasharray="18 8 3 8" />
+          <circle class="ring-inner-ccw" cx="119" cy="119" r="103" fill="none" stroke="rgba(200, 82, 114, 0.45)" stroke-width="1.2" stroke-dasharray="28 12" />
+        </svg>
+
+        <!-- 1.2s Hold Progress Arc -->
+        <svg class="medallion-progress-svg" viewBox="0 0 210 210">
+          <circle class="prog-track" cx="105" cy="105" r="98"></circle>
+          <circle class="prog-fill" id="prog-fill" cx="105" cy="105" r="98"></circle>
+        </svg>
+
+        <!-- Brushed Champagne-Gold Medallion Core -->
+        <span class="medallion-core">
+          <span class="gold-scan-light"></span>
+          <svg class="fp-svg" viewBox="0 0 100 100" aria-hidden="true">
+            <path class="fp-ridge-base" d="M50 14 C29 14 16 29 16 50 C16 66 22 79 31 87" />
+            <path class="fp-ridge-base" d="M50 14 C71 14 84 29 84 50 C84 64 79 76 72 85" />
+            <path class="fp-ridge-base" d="M50 22 C34 22 23 34 23 50 C23 64 28 75 37 83" />
+            <path class="fp-ridge-base" d="M50 22 C66 22 77 34 77 50 C77 62 72 73 65 81" />
+            <path class="fp-ridge-base" d="M50 30 C39 30 31 39 31 50 C31 61 35 70 43 78" />
+            <path class="fp-ridge-base" d="M50 30 C61 30 69 39 69 50 C69 59 65 68 58 76" />
+            <path class="fp-ridge-base" d="M50 38 C43 38 38 43 38 50 C38 58 42 66 49 73" />
+            <path class="fp-ridge-base" d="M50 38 C57 38 62 43 62 50 C62 57 59 63 53 69" />
+            <path class="fp-ridge-base" d="M45 48 C45 55 48 61 52 66" />
+            <path class="fp-ridge-base" d="M51 45 C54 48 55 53 52 58" />
+
+            <path class="fp-ridge-lit" d="M50 14 C29 14 16 29 16 50 C16 66 22 79 31 87" />
+            <path class="fp-ridge-lit" d="M50 14 C71 14 84 29 84 50 C84 64 79 76 72 85" />
+            <path class="fp-ridge-lit" d="M50 22 C34 22 23 34 23 50 C23 64 28 75 37 83" />
+            <path class="fp-ridge-lit" d="M50 22 C66 22 77 34 77 50 C77 62 72 73 65 81" />
+            <path class="fp-ridge-lit" d="M50 30 C39 30 31 39 31 50 C31 61 35 70 43 78" />
+            <path class="fp-ridge-lit" d="M50 30 C61 30 69 39 69 50 C69 59 65 68 58 76" />
+            <path class="fp-ridge-lit" d="M50 38 C43 38 38 43 38 50 C38 58 42 66 49 73" />
+            <path class="fp-ridge-lit" d="M50 38 C57 38 62 43 62 50 C62 57 59 63 53 69" />
+            <path class="fp-ridge-lit" d="M45 48 C45 55 48 61 52 66" />
+            <path class="fp-ridge-lit" d="M51 45 C54 48 55 53 52 58" />
+          </svg>
+        </span>
+      </button>
+
+      <div class="seal-instruction" id="seal-instruction">SENTUH &amp; TAHAN MOHOR BIOMETRIK VIP</div>
+      <div class="seal-status" id="seal-status">Sedia untuk pengesahan perasmian majlis</div>
+    </section>
+
+    <!-- ================= PHASE 2: DIGNIFIED 3D ARCHITECTURAL GALLERY GLIDE ================= -->
+    <section id="gallery-stage" aria-live="polite">
+      <div class="editorial-card" id="editorial-card">
+        <div class="editorial-eyebrow" id="editorial-eyebrow">SAMBUTAN ULANG TAHUN KE-75</div>
+        <h2 class="editorial-headline" id="editorial-headline">MERAIKAN DEDIKASI &amp; KECEMERLANGAN</h2>
+        <div class="editorial-rule"></div>
+        <p class="editorial-subline" id="editorial-subline">Penghargaan Tulus Buat Warga Kerja KWSP Teluk Intan</p>
+      </div>
+    </section>
+
+    <!-- ================= PHASE 3: CEREMONIAL SUSPENSE COUNTDOWN (10 -> 1) ================= -->
+    <section id="countdown-stage" aria-live="polite">
+      <div class="cd-header" id="cd-header">DETIK PERASMIAN RASMI</div>
+      <div class="chronometer-wrap">
+        <div class="chrono-ring-outer"></div>
+        <div class="chrono-ring-inner"></div>
+        <svg class="chrono-svg" viewBox="0 0 340 340">
+          <circle class="chrono-track" cx="170" cy="170" r="159"></circle>
+          <circle class="chrono-arc" id="chrono-arc" cx="170" cy="170" r="159"></circle>
+        </svg>
+        <div id="count-num">10</div>
+      </div>
+      <div class="cd-footer" id="cd-footer">Menyatukan Keanggunan &amp; Apresiasi</div>
+    </section>
+
+    <!-- ================= PHASE 4: GRAND FORMAL 3D POSTER POP-UP REVEAL ================= -->
+    <section id="reveal-stage">
+      <div class="poster-3d-wrap" id="poster-card">
+        <div class="poster-frame">
+          <div class="poster-inner">
+            <img id="custom-poster-img" alt="Poster Rasmi Majlis Makan Malam & Apresiasi KWSP Teluk Intan" />
+
+            <!-- Built-In High-Resolution Replica of KWSP Teluk Intan Poster -->
+            <div id="builtin-poster">
+              <svg class="poster-silk-bg" viewBox="0 0 1200 900" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="ribbonGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#6b8e45" stop-opacity="0.65" />
+                    <stop offset="50%" stop-color="#a5c482" stop-opacity="0.35" />
+                    <stop offset="100%" stop-color="#4e7330" stop-opacity="0.6" />
+                  </linearGradient>
+                  <linearGradient id="ribbonPink" x1="100%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#f48fb1" stop-opacity="0.55" />
+                    <stop offset="50%" stop-color="#ffd6e0" stop-opacity="0.25" />
+                    <stop offset="100%" stop-color="#e86b8a" stop-opacity="0.5" />
+                  </linearGradient>
+                  <linearGradient id="goldTrim" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#c8963e" />
+                    <stop offset="50%" stop-color="#f7dc88" />
+                    <stop offset="100%" stop-color="#c8963e" />
+                  </linearGradient>
+                </defs>
+                <path d="M-50,180 C220,160 320,30 520,-30 L-50,-30 Z" fill="url(#ribbonGreen)" />
+                <path d="M-50,180 C220,160 320,30 520,-30" fill="none" stroke="url(#goldTrim)" stroke-width="4" />
+                <path d="M720,-30 C900,80 1040,190 1250,240 L1250,-30 Z" fill="url(#ribbonPink)" />
+                <path d="M720,-30 C900,80 1040,190 1250,240" fill="none" stroke="url(#goldTrim)" stroke-width="3.5" />
+                <path d="M-50,650 C280,620 480,820 820,860 C1020,880 1150,790 1250,720 L1250,930 L-50,930 Z" fill="url(#ribbonGreen)" />
+                <path d="M-50,710 C320,760 620,660 1250,760 L1250,930 L-50,930 Z" fill="url(#ribbonPink)" />
+                <path d="M-50,650 C280,620 480,820 820,860 C1020,880 1150,790 1250,720" fill="none" stroke="url(#goldTrim)" stroke-width="4" />
+              </svg>
+
+              <div class="poster-content">
+                <div class="poster-logos">
+                  <div class="kwsp-badge">
+                    <div class="kwsp-circle"></div>
+                    <div class="kwsp-text">KWSP<br />EPF<sup style="font-size:0.55em">&reg;</sup></div>
+                  </div>
+                  <div class="logo-divider"></div>
+                  <div class="anniv-75">
+                    <div class="num75">75</div>
+                    <div class="years">1951–2026</div>
+                  </div>
+                </div>
+
+                <div class="poster-title-script">
+                  Majlis Makan Malam &amp;<br />Apresiasi
+                </div>
+
+                <div class="gold-rule"><div class="gold-diamond"></div></div>
+                <div class="poster-branch">KWSP TELUK INTAN</div>
+                <div class="gold-rule"><div class="gold-diamond"></div></div>
+
+                <div class="theme-plaque">
+                  <div class="theme-plaque-text">Sentuhan Matcha &amp;<br />Pesona Strawberry</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Discreet Bottom-Right AV Presenter Control Dock -->
+  <div id="presenter-dock" role="region" aria-label="Kawalan Kru AV">
+    <button class="dock-btn" id="btn-upload-poster" type="button">Muat Naik Poster</button>
+    <button class="dock-btn" id="btn-upload-audio" type="button">Muat Audio</button>
+    <button class="dock-btn" id="btn-mute" type="button">Audio: ON</button>
+    <button class="dock-btn" id="btn-fullscreen" type="button">Skrin Penuh</button>
+    <button class="dock-btn" id="btn-reset" type="button">Ulang</button>
+    <input type="file" id="poster-file-input" accept="image/*" />
+    <input type="file" id="audio-file-input" accept="audio/*,video/mp4" />
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const ceremonyAudioEl = document.getElementById('ceremony-audio');
+      let customAudioLoaded = false;
+
+      ceremonyAudioEl.addEventListener('canplaythrough', () => {
+        customAudioLoaded = true;
+      });
+      ceremonyAudioEl.addEventListener('loadedmetadata', () => {
+        if (ceremonyAudioEl.duration > 0) customAudioLoaded = true;
+      });
+
+      /* =====================================================================
+       * 1. ENERGETIC AWARD-SHOW & CINEMA ORCHESTRAL AUDIO ENGINE ("SEMANGAT")
+       * ===================================================================== */
+      class CinemaGalaAudio {
+        constructor() {
+          this.ctx = null;
+          this.master = null;
+          this.reverbNode = null;
+          this.reverbGain = null;
+          this.dryGain = null;
+          this.noiseBuffer = null;
+          this.muted = false;
+          this.fadeFrame = null;
+        }
+
+        // Concert hall impulse response with bright, crisp studio sheen
+        createConcertHallImpulse(duration = 2.1, decay = 2.6) {
+          const sampleRate = this.ctx.sampleRate;
+          const length = Math.floor(sampleRate * duration);
+          const impulse = this.ctx.createBuffer(2, length, sampleRate);
+          for (let ch = 0; ch < 2; ch++) {
+            const data = impulse.getChannelData(ch);
+            for (let i = 0; i < length; i++) {
+              const t = i / length;
+              const env = Math.pow(1 - t, decay);
+              data[i] = (Math.random() * 2 - 1) * env * 0.5;
+            }
+          }
+          return impulse;
+        }
+
+        // Reusable white-noise buffer for crisp snare transients & cymbal swells
+        createNoiseBuffer() {
+          const sampleRate = this.ctx.sampleRate;
+          const length = sampleRate * 2;
+          const buffer = this.ctx.createBuffer(1, length, sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < length; i++) {
+            data[i] = Math.random() * 2 - 1;
+          }
+          return buffer;
+        }
+
+        init() {
+          try {
+            if (!this.ctx) {
+              const AudioCtx = window.AudioContext || window.webkitAudioContext;
+              if (AudioCtx) {
+                this.ctx = new AudioCtx();
+                this.noiseBuffer = this.createNoiseBuffer();
+
+                const compressor = this.ctx.createDynamicsCompressor();
+                compressor.threshold.value = -14;
+                compressor.knee.value = 14;
+                compressor.ratio.value = 4.5;
+                compressor.attack.value = 0.006;
+                compressor.release.value = 0.2;
+
+                this.master = this.ctx.createGain();
+                this.master.gain.value = this.muted ? 0 : 0.94;
+
+                this.dryGain = this.ctx.createGain();
+                this.dryGain.gain.value = 0.78;
+
+                this.reverbNode = this.ctx.createConvolver();
+                this.reverbNode.buffer = this.createConcertHallImpulse(2.1, 2.6);
+
+                const reverbTone = this.ctx.createBiquadFilter();
+                reverbTone.type = 'lowpass';
+                reverbTone.frequency.value = 2800;
+
+                this.reverbGain = this.ctx.createGain();
+                this.reverbGain.gain.value = 0.36;
+
+                this.dryGain.connect(compressor);
+                this.reverbNode.connect(reverbTone);
+                reverbTone.connect(this.reverbGain);
+                this.reverbGain.connect(compressor);
+
+                compressor.connect(this.master);
+                this.master.connect(this.ctx.destination);
+              }
+            }
+            if (this.ctx && this.ctx.state === 'suspended') {
+              this.ctx.resume().catch(() => {});
+            }
+
+            if (ceremonyAudioEl.paused && ceremonyAudioEl.currentTime === 0 && customAudioLoaded) {
+              ceremonyAudioEl.volume = 0;
+              const p = ceremonyAudioEl.play();
+              if (p && typeof p.then === 'function') {
+                p.then(() => {
+                  ceremonyAudioEl.pause();
+                  ceremonyAudioEl.currentTime = 0;
+                  ceremonyAudioEl.volume = this.muted ? 0 : 0.95;
+                }).catch(() => {});
+              }
+            }
+          } catch (_) {}
+        }
+
+        connectToHall(node) {
+          if (!this.dryGain || !this.reverbNode) return;
+          node.connect(this.dryGain);
+          node.connect(this.reverbNode);
+        }
+
+        clearFade() {
+          if (this.fadeFrame) {
+            cancelAnimationFrame(this.fadeFrame);
+            this.fadeFrame = null;
+          }
+        }
+
+        fadeFileVolumeTo(targetVol, durationMs = 700, onComplete = null) {
+          this.clearFade();
+          const finalTarget = this.muted ? 0 : Math.max(0, Math.min(1, targetVol));
+          const startVol = ceremonyAudioEl.volume;
+          const startTime = performance.now();
+
+          const step = (now) => {
+            const t = Math.min(1, (now - startTime) / Math.max(1, durationMs));
+            const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+            ceremonyAudioEl.volume = startVol + (finalTarget - startVol) * eased;
+            if (t < 1) {
+              this.fadeFrame = requestAnimationFrame(step);
+            } else {
+              this.fadeFrame = null;
+              if (typeof onComplete === 'function') onComplete();
+            }
+          };
+          this.fadeFrame = requestAnimationFrame(step);
+        }
+
+        toggleMute() {
+          this.muted = !this.muted;
+          ceremonyAudioEl.muted = this.muted;
+          if (this.master && this.ctx) {
+            this.master.gain.setTargetAtTime(this.muted ? 0 : 0.94, this.ctx.currentTime, 0.05);
+          }
+          if (!this.muted && !ceremonyAudioEl.paused) {
+            this.fadeFileVolumeTo(0.95, 300);
+          }
+          return this.muted;
+        }
+
+        // Bright, energetic orchestral brass & string ensemble voice (clean, non-piercing)
+        playBrightBrassVoice(freq, startTime, duration, peakGain = 0.09, cutoffStart = 750, cutoffPeak = 2600) {
+          if (!this.ctx) return;
+          const detunes = [-6, 0, 6];
+          const voiceGain = this.ctx.createGain();
+          const filter = this.ctx.createBiquadFilter();
+
+          filter.type = 'lowpass';
+          filter.Q.value = 1.1;
+          filter.frequency.setValueAtTime(cutoffStart, startTime);
+          filter.frequency.exponentialRampToValueAtTime(cutoffPeak, startTime + Math.min(0.28, duration * 0.4));
+          filter.frequency.exponentialRampToValueAtTime(Math.max(550, cutoffStart * 1.1), startTime + duration);
+
+          const attack = Math.min(0.06, duration * 0.25);
+          voiceGain.gain.setValueAtTime(0.0001, startTime);
+          voiceGain.gain.linearRampToValueAtTime(peakGain, startTime + attack);
+          voiceGain.gain.setValueAtTime(peakGain * 0.88, startTime + Math.max(attack + 0.02, duration - 0.14));
+          voiceGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+          detunes.forEach((cents, idx) => {
+            const osc = this.ctx.createOscillator();
+            osc.type = idx === 1 ? 'sawtooth' : 'triangle';
+            osc.frequency.setValueAtTime(freq, startTime);
+            osc.detune.setValueAtTime(cents, startTime);
+            osc.connect(filter);
+            osc.start(startTime);
+            osc.stop(startTime + duration + 0.04);
+          });
+
+          filter.connect(voiceGain);
+          this.connectToHall(voiceGain);
+        }
+
+        // Crisp rhythmic spiccato string stab for driving energy
+        playSpiccatoString(freq, startTime, duration = 0.16, peakGain = 0.085) {
+          if (!this.ctx) return;
+          const osc1 = this.ctx.createOscillator();
+          const osc2 = this.ctx.createOscillator();
+          const filter = this.ctx.createBiquadFilter();
+          const gain = this.ctx.createGain();
+
+          osc1.type = 'sawtooth';
+          osc2.type = 'triangle';
+          osc1.frequency.setValueAtTime(freq, startTime);
+          osc2.frequency.setValueAtTime(freq * 2, startTime); // subtle octave harmonic sparkle
+
+          filter.type = 'lowpass';
+          filter.Q.value = 1.4;
+          filter.frequency.setValueAtTime(2400, startTime);
+          filter.frequency.exponentialRampToValueAtTime(680, startTime + duration);
+
+          gain.gain.setValueAtTime(0.0001, startTime);
+          gain.gain.linearRampToValueAtTime(peakGain, startTime + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+          osc1.connect(filter);
+          osc2.connect(filter);
+          filter.connect(gain);
+          this.connectToHall(gain);
+
+          osc1.start(startTime);
+          osc2.start(startTime);
+          osc1.stop(startTime + duration + 0.03);
+          osc2.stop(startTime + duration + 0.03);
+        }
+
+        // Punchy cinema kick + crisp snare transient (adds real drive & momentum)
+        playEnergeticDrumHit(startTime, intensity = 0.85, includeSnare = true, isSubDrop = false) {
+          if (!this.ctx) return;
+
+          // 1. Punchy Kick / Sub-Bass Impact
+          const kick = this.ctx.createOscillator();
+          const kickGain = this.ctx.createGain();
+          kick.type = 'sine';
+          kick.frequency.setValueAtTime(isSubDrop ? 135 : 128, startTime);
+          kick.frequency.exponentialRampToValueAtTime(isSubDrop ? 30 : 42, startTime + (isSubDrop ? 1.35 : 0.34));
+
+          kickGain.gain.setValueAtTime(0.001, startTime);
+          kickGain.gain.linearRampToValueAtTime(0.46 * intensity, startTime + 0.008);
+          kickGain.gain.exponentialRampToValueAtTime(0.0008, startTime + (isSubDrop ? 1.4 : 0.38));
+
+          kick.connect(kickGain);
+          kickGain.connect(this.dryGain);
+          kick.start(startTime);
+          kick.stop(startTime + (isSubDrop ? 1.45 : 0.42));
+
+          // 2. Crisp Orchestral Snare / Tom Crack
+          if (includeSnare && this.noiseBuffer) {
+            const noise = this.ctx.createBufferSource();
+            noise.buffer = this.noiseBuffer;
+
+            const bandpass = this.ctx.createBiquadFilter();
+            bandpass.type = 'bandpass';
+            bandpass.frequency.setValueAtTime(1450, startTime);
+            bandpass.Q.value = 0.9;
+
+            const nGain = this.ctx.createGain();
+            nGain.gain.setValueAtTime(0.001, startTime);
+            nGain.gain.linearRampToValueAtTime(0.22 * intensity, startTime + 0.006);
+            nGain.gain.exponentialRampToValueAtTime(0.0008, startTime + 0.22);
+
+            noise.connect(bandpass);
+            bandpass.connect(nGain);
+            this.connectToHall(nGain);
+            noise.start(startTime);
+            noise.stop(startTime + 0.25);
+          }
+        }
+
+        // Shimmering cymbal swell for transitions & grand reveal
+        playCymbalSwell(startTime, duration = 1.2, peakGain = 0.16) {
+          if (!this.ctx || !this.noiseBuffer) return;
+          const noise = this.ctx.createBufferSource();
+          noise.buffer = this.noiseBuffer;
+
+          const hp = this.ctx.createBiquadFilter();
+          hp.type = 'highpass';
+          hp.frequency.setValueAtTime(3200, startTime);
+
+          const lp = this.ctx.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.setValueAtTime(6800, startTime);
+
+          const gain = this.ctx.createGain();
+          gain.gain.setValueAtTime(0.0001, startTime);
+          gain.gain.exponentialRampToValueAtTime(peakGain, startTime + duration * 0.72);
+          gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration + 0.65);
+
+          noise.connect(hp);
+          hp.connect(lp);
+          lp.connect(gain);
+          this.connectToHall(gain);
+          noise.start(startTime);
+          noise.stop(startTime + duration + 0.7);
+        }
+
+        // Phase 1: Crisp rising harmonic pulse while holding VIP medallion
+        playSealPulse(progress) {
+          if (this.muted) return;
+          this.init();
+          if (!this.ctx) return;
+          try {
+            const now = this.ctx.currentTime;
+            // Rising D Major pentatonic steps (D4 -> E4 -> F#4 -> A4 -> B4 -> D5)
+            const scaleSteps = [293.66, 329.63, 369.99, 440.00, 493.88, 587.33];
+            const idx = Math.min(scaleSteps.length - 1, Math.floor(progress * scaleSteps.length));
+            this.playSpiccatoString(scaleSteps[idx], now, 0.18, 0.085);
+          } catch (_) {}
+        }
+
+        // Phase 1 Confirm: Energetic bright brass & timpani impact + upward chime
+        playSealConfirmed() {
+          if (this.muted) return;
+          this.init();
+          try {
+            if (customAudioLoaded) {
+              this.clearFade();
+              ceremonyAudioEl.currentTime = 0;
+              ceremonyAudioEl.volume = 0.05;
+              const p = ceremonyAudioEl.play();
+              if (p && typeof p.then === 'function') {
+                p.then(() => this.fadeFileVolumeTo(0.95, 800)).catch(() => {});
+              } else {
+                this.fadeFileVolumeTo(0.95, 800);
+              }
+            }
+          } catch (_) {}
+
+          if (!this.ctx) return;
+          try {
+            const now = this.ctx.currentTime;
+            const scale = customAudioLoaded ? 0.25 : 1.0;
+            this.playEnergeticDrumHit(now, 0.9 * scale, true, false);
+            // Bright uplifting D Major triad stab + upward chime
+            [293.66, 369.99, 440.00, 587.33].forEach((freq, i) => {
+              this.playBrightBrassVoice(freq, now + i * 0.035, 0.85, 0.085 * scale, 900, 2600);
+            });
+          } catch (_) {}
+        }
+
+        // Phase 2: Driving, energetic D Major orchestral string ostinato + uplifting brass (6.5s)
+        playCinemaOverture(duration = 6.5) {
+          if (this.muted) return;
+          this.init();
+          if (!this.ctx) return;
+          try {
+            const now = this.ctx.currentTime;
+            const scale = customAudioLoaded ? 0.22 : 1.0;
+
+            // Driving 136 BPM 8th-note spiccato string ostinato (D Major -> B minor -> G Major -> A Major)
+            const stepDur = 0.22; // ~136 BPM 8th notes
+            const totalSteps = Math.floor(duration / stepDur);
+            const ostinatoPattern = [
+              // Bar 1-2: D Major (D3, A3, D4, A3)
+              146.83, 220.00, 293.66, 220.00, 146.83, 220.00, 369.99, 220.00,
+              // Bar 3: B minor / G Major lift (B2, F#3, D4, F#3, G2, D3, B3, D3)
+              123.47, 185.00, 293.66, 185.00, 98.00, 146.83, 246.94, 146.83,
+              // Bar 4: A Major dominant build (A2, E3, C#4, E3, A2, E3, E4, C#4)
+              110.00, 164.81, 277.18, 164.81, 110.00, 164.81, 329.63, 277.18
+            ];
+
+            for (let s = 0; s < totalSteps; s++) {
+              const t = now + s * stepDur;
+              const note = ostinatoPattern[s % ostinatoPattern.length];
+              const isAccent = s % 4 === 0;
+              this.playSpiccatoString(note, t, 0.16, (isAccent ? 0.095 : 0.062) * scale);
+            }
+
+            // Uplifting Brass Chords matching the 3 Editorial Cards (0s, 2.15s, 4.3s)
+            const chordProgressions = [
+              { offset: 0.05, dur: 2.0, notes: [146.83, 220.00, 293.66, 369.99] }, // D Major
+              { offset: 2.15, dur: 2.0, notes: [98.00, 196.00, 246.94, 369.99] },  // G Maj7
+              { offset: 4.30, dur: 2.1, notes: [110.00, 220.00, 277.18, 329.63, 440.00] } // A Major Anthem Build
+            ];
+
+            chordProgressions.forEach((blk, idx) => {
+              this.playEnergeticDrumHit(now + blk.offset, (0.72 + idx * 0.12) * scale, true, false);
+              blk.notes.forEach((freq) => {
+                this.playBrightBrassVoice(freq, now + blk.offset, blk.dur, 0.075 * scale, 800, 2400 + idx * 250);
+              });
+            });
+
+            // Cymbal swell leading directly into the 10-second countdown
+            this.playCymbalSwell(now + duration - 1.1, 1.05, 0.13 * scale);
+          } catch (_) {}
+        }
+
+        // Phase 3: High-Energy Award-Show / Trailer Countdown (10 -> 1)
+        playCinemaCountdownBeat(num) {
+          if (this.muted) return;
+          this.init();
+          if (!this.ctx) return;
+          try {
+            const now = this.ctx.currentTime;
+            const intensity = (11 - num) / 10;
+            const scale = customAudioLoaded ? 0.25 : 1.0;
+
+            // 1. Punchy Kick + Snare on every second
+            this.playEnergeticDrumHit(now, (0.75 + intensity * 0.35) * scale, true, false);
+
+            // 2. Energetic off-beat percussion & string stabs (accelerates during 5 -> 1)
+            const bassRoot = num <= 3 ? 110.00 : (num <= 6 ? 98.00 : 73.42);
+            this.playBrightBrassVoice(bassRoot, now, 0.48, (0.095 + intensity * 0.06) * scale, 700, 1800 + intensity * 700);
+            this.playSpiccatoString(bassRoot * 2, now, 0.22, 0.085 * scale);
+
+            if (num <= 5) {
+              // Double-time 8th-note driving string/snare pulse in final 5 seconds
+              this.playEnergeticDrumHit(now + 0.25, (0.55 + intensity * 0.25) * scale, true, false);
+              this.playSpiccatoString(bassRoot * 3, now + 0.25, 0.18, 0.08 * scale);
+              this.playSpiccatoString(bassRoot * 2, now + 0.50, 0.18, 0.085 * scale);
+              this.playSpiccatoString(bassRoot * 3, now + 0.75, 0.18, 0.09 * scale);
+            } else {
+              // Crisp off-beat string pulse on 10 -> 6
+              this.playSpiccatoString(bassRoot * 3, now + 0.50, 0.20, 0.075 * scale);
+            }
+
+            // 3. Bright rising orchestral brass & cymbal riser across the final 4 seconds
+            if (num === 4) {
+              this.playCymbalSwell(now + 1.8, 2.1, 0.18 * scale);
+              [146.83, 220.00, 277.18, 329.63, 440.00].forEach((freq) => {
+                this.playBrightBrassVoice(freq, now, 3.9, 0.072 * scale, 750, 2900);
+              });
+            }
+          } catch (_) {}
+        }
+
+        // Phase 4: Triumphant Award-Show / Cinema Grand Fanfare + Heroic Brass Melody
+        playGrandCinemaFanfare() {
+          if (this.muted) return;
+          this.init();
+          try {
+            if (customAudioLoaded && !ceremonyAudioEl.paused) {
+              this.fadeFileVolumeTo(1.0, 400);
+            }
+          } catch (_) {}
+
+          if (!this.ctx) return;
+          try {
+            const now = this.ctx.currentTime;
+            const scale = customAudioLoaded ? 0.3 : 1.0;
+
+            // 1. Massive Sub-Bass Drop + Snare Impact + Bright Cymbal Crash
+            this.playEnergeticDrumHit(now, 1.15 * scale, true, true);
+            this.playCymbalSwell(now, 0.25, 0.22 * scale);
+
+            // 2. Full Triumphant D Major 9th Orchestral Foundation Chord
+            const chordNotes = [
+              { freq: 73.42,  gain: 0.13 * scale },
+              { freq: 146.83, gain: 0.11 * scale },
+              { freq: 220.00, gain: 0.10 * scale },
+              { freq: 293.66, gain: 0.095 * scale },
+              { freq: 369.99, gain: 0.09 * scale },
+              { freq: 440.00, gain: 0.085 * scale }
+            ];
+            chordNotes.forEach((n) => {
+              this.playBrightBrassVoice(n.freq, now, 4.4, n.gain, 1100, 2800);
+            });
+
+            // 3. Heroic Rising Brass Fanfare Melody (D4 -> F#4 -> A4 -> D5 -> E5 -> F#5!)
+            const melody = [
+              { freq: 293.66, start: 0.00, dur: 0.24 }, // D4
+              { freq: 369.99, start: 0.22, dur: 0.24 }, // F#4
+              { freq: 440.00, start: 0.44, dur: 0.28 }, // A4
+              { freq: 587.33, start: 0.72, dur: 0.55 }, // D5 (heroic peak)
+              { freq: 659.25, start: 1.28, dur: 0.32 }, // E5
+              { freq: 739.99, start: 1.60, dur: 2.80 }  // F#5 (triumphant sustain)
+            ];
+
+            melody.forEach((m, idx) => {
+              this.playBrightBrassVoice(m.freq, now + m.start, m.dur, 0.11 * scale, 1300, 3100);
+              if (idx === 3 || idx === 5) {
+                this.playEnergeticDrumHit(now + m.start, 0.85 * scale, true, false);
+              }
+            });
+          } catch (_) {}
+        }
+
+        stopAllAudio() {
+          this.clearFade();
+          try {
+            if (!ceremonyAudioEl.paused) {
+              this.fadeFileVolumeTo(0, 320, () => {
+                ceremonyAudioEl.pause();
+                ceremonyAudioEl.currentTime = 0;
+                ceremonyAudioEl.volume = this.muted ? 0 : 0.95;
+              });
+            } else {
+              ceremonyAudioEl.pause();
+              ceremonyAudioEl.currentTime = 0;
+            }
+          } catch (_) {}
+        }
+      }
+
+      const sfx = new CinemaGalaAudio();
+
+      /* =====================================================================
+       * 2. DIGNIFIED 3D ARCHITECTURAL GALLERY & SILK PETAL CANVAS ENGINE
+       * ===================================================================== */
+      const canvas = document.getElementById('gala-canvas');
+      const ctx = canvas.getContext('2d');
+      let W = (canvas.width = window.innerWidth);
+      let H = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      });
+
+      let visualMode = 'standby';
+      let glideSpeed = 0.0014;
+      let globalTime = 0;
+
+      const galleryArches = [];
+      const ARCH_COUNT = 18;
+      for (let i = 0; i < ARCH_COUNT; i++) {
+        galleryArches.push({
+          z: (i + 0.5) / ARCH_COUNT,
+          tint: i % 2 === 0 ? 'matcha' : 'rose'
+        });
+      }
+
+      const goldMotes = [];
+      for (let i = 0; i < 110; i++) {
+        goldMotes.push({
+          x: (Math.random() - 0.5) * 2.1,
+          y: (Math.random() - 0.5) * 2.1,
+          z: Math.random(),
+          size: 1.1 + Math.random() * 2.0,
+          isRose: Math.random() > 0.65
+        });
+      }
+
+      const silkPetals = [];
+      function releaseCelebrationPetals(count = 160) {
+        for (let i = 0; i < count; i++) {
+          const isStrawberry = Math.random() > 0.38;
+          silkPetals.push({
+            x: W * 0.5 + (Math.random() - 0.5) * 180,
+            y: H * 0.5 + (Math.random() - 0.5) * 110,
+            vx: (Math.random() - 0.5) * 18,
+            vy: (Math.random() - 0.68) * 16,
+            size: 6 + Math.random() * 10,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.045,
+            flip: Math.random() * Math.PI,
+            vFlip: 0.025 + Math.random() * 0.035,
+            color: isStrawberry
+              ? (Math.random() > 0.45 ? '#d96282' : '#f8d4de')
+              : (Math.random() > 0.45 ? '#6c8e58' : '#b7d1a3'),
+            alpha: 0.92
+          });
+        }
+      }
+
+      function drawGalleryArch(cx, cy, archW, archH, tint, alpha) {
+        if (alpha <= 0.01) return;
+        const halfW = archW * 0.5;
+        const halfH = archH * 0.5;
+        const archRadius = halfW;
+        const shoulderY = cy - halfH + archRadius * 0.55;
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        ctx.beginPath();
+        ctx.moveTo(cx - halfW, cy + halfH);
+        ctx.lineTo(cx - halfW, shoulderY);
+        ctx.quadraticCurveTo(cx - halfW, cy - halfH, cx, cy - halfH);
+        ctx.quadraticCurveTo(cx + halfW, cy - halfH, cx + halfW, shoulderY);
+        ctx.lineTo(cx + halfW, cy + halfH);
+
+        const silkGrad = ctx.createLinearGradient(cx - halfW, cy - halfH, cx + halfW, cy + halfH);
+        if (tint === 'matcha') {
+          silkGrad.addColorStop(0, 'rgba(108, 142, 88, 0.16)');
+          silkGrad.addColorStop(0.5, 'rgba(223, 188, 116, 0.05)');
+          silkGrad.addColorStop(1, 'rgba(27, 47, 29, 0.18)');
+        } else {
+          silkGrad.addColorStop(0, 'rgba(200, 82, 114, 0.16)');
+          silkGrad.addColorStop(0.5, 'rgba(248, 212, 222, 0.06)');
+          silkGrad.addColorStop(1, 'rgba(59, 16, 29, 0.18)');
+        }
+        ctx.strokeStyle = silkGrad;
+        ctx.lineWidth = Math.max(8, archW * 0.035);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(223, 188, 116, 0.85)';
+        ctx.lineWidth = 1.6;
+        ctx.shadowColor = 'rgba(223, 188, 116, 0.45)';
+        ctx.shadowBlur = visualMode === 'gallery' ? 12 : 4;
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function drawGalleryFloorLines(vx, vy, alphaScale) {
+        if (alphaScale <= 0.01) return;
+        const maxDim = Math.max(W, H);
+        const offsets = [-0.55, -0.28, 0, 0.28, 0.55];
+        ctx.save();
+        offsets.forEach((offset) => {
+          const endX = vx + offset * maxDim * 1.1;
+          const endY = H + 20;
+          const grad = ctx.createLinearGradient(vx, vy, endX, endY);
+          grad.addColorStop(0, 'rgba(223, 188, 116, 0)');
+          grad.addColorStop(0.35, `rgba(223, 188, 116, ${0.14 * alphaScale})`);
+          grad.addColorStop(1, `rgba(223, 188, 116, ${0.26 * alphaScale})`);
+
+          ctx.beginPath();
+          ctx.moveTo(vx, vy);
+          ctx.lineTo(endX, endY);
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        });
+        ctx.restore();
+      }
+
+      function renderLoop() {
+        globalTime += 0.016;
+
+        const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.48, 20, W * 0.5, H * 0.5, Math.max(W, H) * 0.8);
+        bgGrad.addColorStop(0, '#162818');
+        bgGrad.addColorStop(0.55, '#0d190f');
+        bgGrad.addColorStop(1, '#070d08');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        const driftAmp = visualMode === 'gallery' ? 10 : 4;
+        const vx = W * 0.5 + Math.sin(globalTime * 0.5) * driftAmp;
+        const vy = H * 0.48 + Math.cos(globalTime * 0.4) * (driftAmp * 0.5);
+        const maxDim = Math.max(W, H);
+
+        const targetSpeed =
+          visualMode === 'gallery' ? 0.0052 :
+          visualMode === 'countdown' ? 0.003 :
+          visualMode === 'reveal' ? 0.0008 : 0.0014;
+        glideSpeed += (targetSpeed - glideSpeed) * 0.04;
+
+        const horizonGlow = ctx.createRadialGradient(vx, vy, 6, vx, vy, maxDim * 0.44);
+        horizonGlow.addColorStop(0, visualMode === 'gallery' ? 'rgba(246, 227, 180, 0.22)' : 'rgba(223, 188, 116, 0.09)');
+        horizonGlow.addColorStop(0.5, visualMode === 'gallery' ? 'rgba(200, 82, 114, 0.09)' : 'rgba(108, 142, 88, 0.04)');
+        horizonGlow.addColorStop(1, 'transparent');
+        ctx.fillStyle = horizonGlow;
+        ctx.fillRect(0, 0, W, H);
+
+        const floorAlpha =
+          visualMode === 'gallery' ? 1.0 :
+          visualMode === 'countdown' ? 0.45 :
+          visualMode === 'reveal' ? 0.0 : 0.22;
+        drawGalleryFloorLines(vx, vy, floorAlpha);
+
+        for (const m of goldMotes) {
+          m.z -= glideSpeed * 0.9;
+          if (m.z <= 0.03) {
+            m.z = 1;
+            m.x = (Math.random() - 0.5) * 2.1;
+            m.y = (Math.random() - 0.5) * 2.1;
+            continue;
+          }
+          const sx = vx + (m.x / m.z) * (W * 0.4);
+          const sy = vy + (m.y / m.z) * (H * 0.4);
+          const alpha = Math.min(0.85, (1 - m.z) * (visualMode === 'gallery' ? 0.8 : 0.42));
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(sx, sy, m.size * (1.2 - m.z * 0.6), 0, Math.PI * 2);
+          ctx.fillStyle = m.isRose ? 'rgba(248, 212, 222, 0.9)' : 'rgba(246, 227, 180, 0.95)';
+          ctx.globalAlpha = alpha;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        if (visualMode !== 'reveal') {
+          galleryArches.sort((a, b) => b.z - a.z);
+          for (const arch of galleryArches) {
+            arch.z -= glideSpeed;
+            if (arch.z <= 0.04) {
+              arch.z += 1;
+            }
+            const depthFactor = 1 - arch.z;
+            const archX = vx + (W * 0.5 - vx) * depthFactor * 0.6;
+            const archY = vy + (H * 0.5 - vy) * depthFactor * 0.6;
+
+            const scale = 1 / arch.z;
+            const archW = scale * 110;
+            const archH = scale * 86;
+            if (archW > maxDim * 1.6) continue;
+
+            const horizonFade = Math.min(1, depthFactor * 2.4);
+            const nearFade = arch.z < 0.16 ? arch.z / 0.16 : 1;
+            const alpha = horizonFade * nearFade * (visualMode === 'gallery' ? 0.85 : 0.28);
+
+            drawGalleryArch(archX, archY, archW, archH, arch.tint, alpha);
+          }
+        }
+
+        for (let i = silkPetals.length - 1; i >= 0; i--) {
+          const p = silkPetals[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.17;
+          p.vx *= 0.986;
+          p.rot += p.vRot;
+          p.flip += p.vFlip;
+
+          if (p.y > H + 50) {
+            silkPetals.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.scale(1, Math.cos(p.flip));
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.moveTo(0, -p.size);
+          ctx.bezierCurveTo(p.size * 0.85, -p.size * 0.4, p.size * 0.85, p.size * 0.5, 0, p.size);
+          ctx.bezierCurveTo(-p.size * 0.85, p.size * 0.5, -p.size * 0.85, -p.size * 0.4, 0, -p.size);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        requestAnimationFrame(renderLoop);
+      }
+      renderLoop();
+
+      /* =====================================================================
+       * 3. 4-PHASE ROYAL CORPORATE GALA CHOREOGRAPHY CONTROLLER
+       * ===================================================================== */
+      const stageEl = document.getElementById('stage');
+      const fingerprintStage = document.getElementById('fingerprint-stage');
+      const medallionTrigger = document.getElementById('medallion-trigger');
+      const progFill = document.getElementById('prog-fill');
+      const sealInstruction = document.getElementById('seal-instruction');
+      const sealStatus = document.getElementById('seal-status');
+      const medallionTicks = document.getElementById('medallion-ticks');
+      const fpLitRidges = document.querySelectorAll('.fp-ridge-lit');
+
+      const galleryStage = document.getElementById('gallery-stage');
+      const editorialCard = document.getElementById('editorial-card');
+      const editorialEyebrow = document.getElementById('editorial-eyebrow');
+      const editorialHeadline = document.getElementById('editorial-headline');
+      const editorialSubline = document.getElementById('editorial-subline');
+
+      const countdownStage = document.getElementById('countdown-stage');
+      const chronoArc = document.getElementById('chrono-arc');
+      const countNumEl = document.getElementById('count-num');
+      const cdHeader = document.getElementById('cd-header');
+      const cdFooter = document.getElementById('cd-footer');
+
+      const revealStage = document.getElementById('reveal-stage');
+      const flashOverlay = document.getElementById('flash-overlay');
+      const posterCard = document.getElementById('poster-card');
+
+      let sequenceActive = false;
+      let holdInterval = null;
+      let holdProgress = 0;
+      let galleryTimeout = null;
+      let cardTimers = [];
+      let revealTimeout = null;
+      let cdInterval = null;
+
+      if (medallionTicks) {
+        for (let i = 0; i < 60; i++) {
+          const angle = (i / 60) * 360;
+          const isMajor = i % 5 === 0;
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('x1', '119');
+          line.setAttribute('y1', isMajor ? '7' : '10');
+          line.setAttribute('x2', '119');
+          line.setAttribute('y2', '14');
+          line.setAttribute('stroke', isMajor ? 'rgba(246, 227, 180, 0.72)' : 'rgba(223, 188, 116, 0.28)');
+          line.setAttribute('stroke-width', isMajor ? '1.5' : '0.9');
+          line.setAttribute('transform', `rotate(${angle} 119 119)`);
+          medallionTicks.appendChild(line);
+        }
+      }
+
+      const MEDALLION_CIRC = 2 * Math.PI * 98;
+      progFill.style.strokeDasharray = String(MEDALLION_CIRC);
+      progFill.style.strokeDashoffset = String(MEDALLION_CIRC);
+
+      const CHRONO_CIRC = 2 * Math.PI * 159;
+      chronoArc.style.strokeDasharray = String(CHRONO_CIRC);
+      chronoArc.style.strokeDashoffset = '0';
+
+      function updateLitRidges(pct) {
+        const dashOffset = 120 - (pct / 100) * 120;
+        fpLitRidges.forEach((p) => {
+          p.style.strokeDashoffset = String(dashOffset);
+        });
+      }
+
+      function beginSealHold(e) {
+        if (e) e.preventDefault();
+        if (sequenceActive) return;
+        sfx.init();
+        medallionTrigger.classList.add('active');
+        sealInstruction.textContent = 'MENGESAHKAN IDENTITI TETAMU KEHORMAT...';
+
+        clearInterval(holdInterval);
+        holdInterval = setInterval(() => {
+          holdProgress += 4;
+          if (holdProgress > 100) holdProgress = 100;
+
+          const offset = MEDALLION_CIRC - (holdProgress / 100) * MEDALLION_CIRC;
+          progFill.style.strokeDashoffset = String(offset);
+          updateLitRidges(holdProgress);
+          sealStatus.textContent = `Pengesahan Mohor Diraja: ${holdProgress}%`;
+
+          if (holdProgress % 20 === 0) {
+            sfx.playSealPulse(holdProgress / 100);
+          }
+
+          if (holdProgress >= 100) {
+            clearInterval(holdInterval);
+            completeSealVerification();
+          }
+        }, 48);
+      }
+
+      function cancelSealHold() {
+        if (sequenceActive) return;
+        clearInterval(holdInterval);
+        holdInterval = null;
+        medallionTrigger.classList.remove('active');
+        if (holdProgress < 100) {
+          holdProgress = 0;
+          progFill.style.strokeDashoffset = String(MEDALLION_CIRC);
+          updateLitRidges(0);
+          sealInstruction.textContent = 'SENTUH & TAHAN MOHOR BIOMETRIK VIP';
+          sealStatus.textContent = 'Sedia untuk pengesahan perasmian majlis';
+        }
+      }
+
+      medallionTrigger.addEventListener('mousedown', beginSealHold);
+      medallionTrigger.addEventListener('touchstart', beginSealHold, { passive: false });
+      window.addEventListener('mouseup', cancelSealHold);
+      window.addEventListener('touchend', cancelSealHold);
+
+      function completeSealVerification() {
+        if (sequenceActive) return;
+        sequenceActive = true;
+        clearInterval(holdInterval);
+        holdInterval = null;
+        updateLitRidges(100);
+        medallionTrigger.classList.remove('active');
+        sealInstruction.textContent = 'PENGESAHAN VIP BERJAYA';
+        sealStatus.textContent = 'Tirai acara rasmi sedang dibuka...';
+        sfx.playSealConfirmed();
+
+        setTimeout(() => {
+          if (sequenceActive) startGalleryGlidePhase();
+        }, 600);
+      }
+
+      function presentEditorialCard(eyebrow, headline, subline) {
+        editorialCard.classList.remove('card-in', 'card-out');
+        void editorialCard.offsetWidth;
+        editorialEyebrow.textContent = eyebrow;
+        editorialHeadline.textContent = headline;
+        editorialSubline.textContent = subline;
+        editorialCard.classList.add('card-in');
+      }
+
+      function startGalleryGlidePhase() {
+        visualMode = 'gallery';
+        fingerprintStage.classList.add('hidden');
+        galleryStage.classList.add('active');
+
+        const GALLERY_MS = 6500;
+        sfx.playCinemaOverture(GALLERY_MS / 1000);
+
+        cardTimers.forEach((id) => clearTimeout(id));
+        cardTimers = [];
+
+        presentEditorialCard(
+          'SAMBUTAN ULANG TAHUN KE-75',
+          'MERAIKAN DEDIKASI & KECEMERLANGAN',
+          'Penghargaan Tulus Buat Warga Kerja KWSP Teluk Intan'
+        );
+
+        cardTimers.push(setTimeout(() => {
+          editorialCard.classList.remove('card-in');
+          editorialCard.classList.add('card-out');
+        }, 1900));
+
+        cardTimers.push(setTimeout(() => {
+          presentEditorialCard(
+            'TEMA MAJLIS MALAM INI',
+            'SENTUHAN MATCHA & PESONA STRAWBERRY',
+            'Keharmonian, Keanggunan & Kebersamaan'
+          );
+        }, 2150));
+
+        cardTimers.push(setTimeout(() => {
+          editorialCard.classList.remove('card-in');
+          editorialCard.classList.add('card-out');
+        }, 4050));
+
+        cardTimers.push(setTimeout(() => {
+          presentEditorialCard(
+            'DENGAN PENUH RASA HORMAT & TAKZIM',
+            'TIRAI MAJLIS BAKAL DIRASMIKAN',
+            'Sama-sama kita saksikan detik kemuncak pelancaran...'
+          );
+        }, 4300));
+
+        cardTimers.push(setTimeout(() => {
+          editorialCard.classList.remove('card-in');
+          editorialCard.classList.add('card-out');
+        }, 6150));
+
+        clearTimeout(galleryTimeout);
+        galleryTimeout = setTimeout(() => {
+          galleryStage.classList.remove('active');
+          startSuspenseCountdownPhase();
+        }, GALLERY_MS);
+      }
+
+      // --- PHASE 3: CEREMONIAL SUSPENSE COUNTDOWN (10 -> 1) ---
+      function startSuspenseCountdownPhase() {
+        visualMode = 'countdown';
+        countdownStage.classList.add('active');
+        chronoArc.style.strokeDashoffset = '0';
+
+        let current = 10;
+
+        function executeSecond(num) {
+          sfx.playCinemaCountdownBeat(num);
+
+          if (num >= 7) {
+            cdHeader.textContent = 'DETIK PERASMIAN RASMI';
+            cdFooter.textContent = 'Menyatukan Keanggunan & Apresiasi';
+          } else if (num >= 4) {
+            cdHeader.textContent = 'DETIK KEMUNCAK SEMAKIN HAMPIR';
+            cdFooter.textContent = 'Bersedia untuk pembukaan tirai rasmi';
+          } else {
+            cdHeader.textContent = 'DETIK KEMUNCAK';
+            cdFooter.textContent = 'KWSP Teluk Intan mempersembahkan...';
+          }
+
+          // Update chronometer arc
+          const arcOffset = CHRONO_CIRC * ((10 - num + 1) / 10);
+          chronoArc.style.strokeDashoffset = String(arcOffset);
+
+          // Subtle stage breath pulse
+          stageEl.classList.remove('beat-pulse-soft', 'beat-pulse-deep');
+          void stageEl.offsetWidth;
+          if (num <= 3) {
+            stageEl.classList.add('beat-pulse-deep');
+          } else if (num <= 5) {
+            stageEl.classList.add('beat-pulse-soft');
+          }
+
+          // Dramatic numeral impact
+          countNumEl.classList.remove('dramatic-hit');
+          void countNumEl.offsetWidth;
+          countNumEl.textContent = String(num);
+          countNumEl.classList.add('dramatic-hit');
+        }
+
+        executeSecond(current);
+
+        cdInterval = setInterval(() => {
+          current--;
+          if (current >= 1) {
+            executeSecond(current);
+          } else {
+            clearInterval(cdInterval);
+            cdInterval = null;
+            triggerGrandPosterReveal();
+          }
+        }, 1000);
+      }
+
+      // --- PHASE 4: GRAND FORMAL 3D POSTER POP-UP REVEAL ---
+      function triggerGrandPosterReveal() {
+        visualMode = 'reveal';
+        document.body.classList.add('reveal-open');
+
+        // Automatically request browser fullscreen if supported
+        try {
+          if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(() => {});
+          }
+        } catch (_) {}
+
+        flashOverlay.style.transition = 'none';
+        flashOverlay.style.opacity = '1';
+        sfx.playGrandCinemaFanfare();
+
+        revealTimeout = setTimeout(() => {
+          countdownStage.classList.remove('active');
+          revealStage.classList.add('active');
+          flashOverlay.style.transition = 'opacity 1.1s ease-out';
+          flashOverlay.style.opacity = '0';
+        }, 160);
+      }
+
+      // --- RESET / REPLAY ---
+      function resetCeremony() {
+        clearInterval(holdInterval);
+        clearTimeout(galleryTimeout);
+        cardTimers.forEach((id) => clearTimeout(id));
+        cardTimers = [];
+        clearTimeout(revealTimeout);
+        clearInterval(cdInterval);
+        holdInterval = null;
+        galleryTimeout = null;
+        revealTimeout = null;
+        cdInterval = null;
+
+        sfx.stopAllAudio();
+        sequenceActive = false;
+        holdProgress = 0;
+        visualMode = 'standby';
+
+        document.body.classList.remove('reveal-open');
+        stageEl.classList.remove('beat-pulse-soft', 'beat-pulse-deep');
+        progFill.style.strokeDashoffset = String(MEDALLION_CIRC);
+        chronoArc.style.strokeDashoffset = '0';
+        updateLitRidges(0);
+        sealInstruction.textContent = 'SENTUH & TAHAN MOHOR BIOMETRIK VIP';
+        sealStatus.textContent = 'Sedia untuk pengesahan perasmian majlis';
+        medallionTrigger.classList.remove('active');
+
+        flashOverlay.style.transition = 'none';
+        flashOverlay.style.opacity = '0';
+        editorialCard.classList.remove('card-in', 'card-out');
+        galleryStage.classList.remove('active');
+        countdownStage.classList.remove('active');
+        revealStage.classList.remove('active');
+        fingerprintStage.classList.remove('hidden');
+        posterCard.style.transform = '';
+      }
+
+      /* =====================================================================
+       * 4. AV PRESENTER CONTROL DOCK & KEYBOARD SHORTCUTS
+       * ===================================================================== */
+      const btnUpload = document.getElementById('btn-upload-poster');
+      const fileInput = document.getElementById('poster-file-input');
+      const btnUploadAudio = document.getElementById('btn-upload-audio');
+      const audioFileInput = document.getElementById('audio-file-input');
+      const customImg = document.getElementById('custom-poster-img');
+      const builtinPoster = document.getElementById('builtin-poster');
+      const btnMute = document.getElementById('btn-mute');
+      const btnFullscreen = document.getElementById('btn-fullscreen');
+      const btnReset = document.getElementById('btn-reset');
+
+      btnUpload.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          if (ev.target && typeof ev.target.result === 'string') {
+            customImg.src = ev.target.result;
+            customImg.style.display = 'block';
+            builtinPoster.style.display = 'none';
+            btnUpload.textContent = 'Poster Dimuat \u2713';
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+
+      btnUploadAudio.addEventListener('click', () => audioFileInput.click());
+      audioFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const objectUrl = URL.createObjectURL(file);
+        ceremonyAudioEl.src = objectUrl;
+        ceremonyAudioEl.load();
+        customAudioLoaded = true;
+        btnUploadAudio.textContent = 'Audio Dimuat \u2713';
+      });
+
+      btnMute.addEventListener('click', () => {
+        const muted = sfx.toggleMute();
+        btnMute.textContent = muted ? 'Audio: OFF' : 'Audio: ON';
+      });
+
+      btnFullscreen.addEventListener('click', () => {
+        try {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(() => {});
+          } else {
+            document.exitFullscreen().catch(() => {});
+          }
+        } catch (_) {}
+      });
+
+      btnReset.addEventListener('click', resetCeremony);
+
+      // Keyboard shortcuts for AV Console: Space / Enter = Trigger Launch, R = Reset, F = Fullscreen
+      window.addEventListener('keydown', (e) => {
+        if ((e.code === 'Space' || e.code === 'Enter') && !sequenceActive) {
+          e.preventDefault();
+          sfx.init();
+          holdProgress = 100;
+          progFill.style.strokeDashoffset = '0';
+          updateLitRidges(100);
+          completeSealVerification();
+        } else if (e.key.toLowerCase() === 'r') {
+          resetCeremony();
+        } else if (e.key.toLowerCase() === 'f') {
+          btnFullscreen.click();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
