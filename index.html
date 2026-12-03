@@ -1976,7 +1976,7 @@
         if (sequenceActive) return;
         sfx.init();
         medallionTrigger.classList.add('active');
-        sealInstruction.textContent = 'MENGESAHKAN IDENTITI TETAMU KEHORMAT...';
+        sealInstruction.textContent = 'MENGESAHKAN IDENTITI KETUA CAWANGAN TELUK INTAN...';
 
         clearInterval(holdInterval);
         holdInterval = setInterval(() => {
@@ -1986,7 +1986,7 @@
           const offset = MEDALLION_CIRC - (holdProgress / 100) * MEDALLION_CIRC;
           progFill.style.strokeDashoffset = String(offset);
           updateLitRidges(holdProgress);
-          sealStatus.textContent = `Pengesahan Mohor Diraja: ${holdProgress}%`;
+          sealStatus.textContent = `Pengesahan Identiti Ketua Cawangan Teluk Intan: ${holdProgress}%`;
 
           if (holdProgress % 20 === 0) {
             sfx.playSealPulse(holdProgress / 100);
@@ -2025,7 +2025,7 @@
         holdInterval = null;
         updateLitRidges(100);
         medallionTrigger.classList.remove('active');
-        sealInstruction.textContent = 'PENGESAHAN VIP BERJAYA';
+        sealInstruction.textContent = 'PENGESAHAN IDENTITI KETUA CAWANGAN TELUK INTAN BERJAYA';
         sealStatus.textContent = 'Tirai acara rasmi sedang dibuka...';
         sfx.playSealConfirmed();
 
@@ -2098,7 +2098,6 @@
         }, GALLERY_MS);
       }
 
-      // --- PHASE 3: CEREMONIAL SUSPENSE COUNTDOWN (10 -> 1) ---
       function startSuspenseCountdownPhase() {
         visualMode = 'countdown';
         countdownStage.classList.add('active');
@@ -2120,11 +2119,9 @@
             cdFooter.textContent = 'KWSP Teluk Intan mempersembahkan...';
           }
 
-          // Update chronometer arc
           const arcOffset = CHRONO_CIRC * ((10 - num + 1) / 10);
           chronoArc.style.strokeDashoffset = String(arcOffset);
 
-          // Subtle stage breath pulse
           stageEl.classList.remove('beat-pulse-soft', 'beat-pulse-deep');
           void stageEl.offsetWidth;
           if (num <= 3) {
@@ -2133,7 +2130,6 @@
             stageEl.classList.add('beat-pulse-soft');
           }
 
-          // Dramatic numeral impact
           countNumEl.classList.remove('dramatic-hit');
           void countNumEl.offsetWidth;
           countNumEl.textContent = String(num);
@@ -2154,14 +2150,12 @@
         }, 1000);
       }
 
-      // --- PHASE 4: GRAND FORMAL 3D POSTER POP-UP REVEAL ---
       function triggerGrandPosterReveal() {
         visualMode = 'reveal';
         document.body.classList.add('reveal-open');
 
-        // Automatically request browser fullscreen if supported
         try {
-          if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+          if (!document.fullscreenElement) {
             document.documentElement.requestFullscreen().catch(() => {});
           }
         } catch (_) {}
@@ -2178,7 +2172,6 @@
         }, 160);
       }
 
-      // --- RESET / REPLAY ---
       function resetCeremony() {
         clearInterval(holdInterval);
         clearTimeout(galleryTimeout);
@@ -2272,7 +2265,6 @@
 
       btnReset.addEventListener('click', resetCeremony);
 
-      // Keyboard shortcuts for AV Console: Space / Enter = Trigger Launch, R = Reset, F = Fullscreen
       window.addEventListener('keydown', (e) => {
         if ((e.code === 'Space' || e.code === 'Enter') && !sequenceActive) {
           e.preventDefault();
